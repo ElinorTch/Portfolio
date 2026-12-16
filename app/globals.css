@@ -1,28 +1,59 @@
 @import "tailwindcss";
 
-:root {
-  --background: #0D0E11;
-  --foreground: #ECEDEF;
-  --accent: #C6F36D;
+@theme {
+  /* ── Surfaces ───────────────────────── */
+  --color-background:    #0D0E11;
+  --color-foreground:    #ECEDEF;
+  --color-surface:       #14161A;
+  --color-surface-2:     #1B1E24;
+  --color-surface-3:     #262A31;
+
+  /* ── Bordures ───────────────────────── */
+  --color-border:        #1E2127;
+  --color-border-hover:  #3A3F48;
+
+  /* ── Texte ──────────────────────────── */
+  --color-secondary:     #B4B9C2;
+  --color-muted:         #A3A9B3;
+  --color-disabled:      #6B717C;
+
+  /* ── Accents ────────────────────────── */
+  --color-accent:        #C6F36D;
+  --color-blue:          #6CC8FF;
+  --color-purple:        #B69CFF;
+  --color-orange:        #FF9472;
+  --color-yellow:        #FFD166;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-poppins);
   --font-mono: var(--font-jetbrains-mono);
 }
 
+/* Fonds teintés — pour les sections/cards */
+:root {
+  --color-accent-bg:      rgba(198, 243, 109, 0.10);
+  --color-accent-bg-md:   rgba(198, 243, 109, 0.14);
+  --color-accent-bg-lg:   rgba(198, 243, 109, 0.25);
+  --color-accent-border:  rgba(198, 243, 109, 0.30);
+
+  --color-blue-bg:        rgba(108, 200, 255, 0.07);
+  --color-blue-bg-md:     rgba(108, 200, 255, 0.14);
+  --color-blue-border:    rgba(108, 200, 255, 0.22);
+
+  --color-purple-bg:      rgba(182, 156, 255, 0.07);
+  --color-purple-bg-md:   rgba(182, 156, 255, 0.14);
+  --color-purple-border:  rgba(182, 156, 255, 0.22);
+
+  --color-orange-bg:      rgba(255, 148, 114, 0.07);
+  --color-orange-bg-md:   rgba(255, 148, 114, 0.14);
+  --color-orange-border:  rgba(255, 148, 114, 0.22);
+
+  --color-yellow-bg:      rgba(255, 209, 102, 0.12);
+  --color-yellow-bg-md:   rgba(255, 209, 102, 0.14);
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-poppins), Poppins, system-ui, sans-serif;
-}
-
-a {
-  color: var(--foreground);
-}
-
-a:hover {
-  color: #ffffff;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
 }
