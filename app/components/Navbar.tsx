@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import ThemeToggle from "./ThemeToggle";
 
 const navLinks = [
   { num: "01", label: "À propos",     href: "#apropos",      numClass: "text-accent"  },
@@ -42,6 +43,8 @@ export default function Navbar() {
           >
             Mon CV
           </Link>
+
+          <ThemeToggle />
         </div>
       </nav>
     </header>
