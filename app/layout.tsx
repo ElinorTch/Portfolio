@@ -21,11 +21,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="fr"
-      className={`${poppins.variable} ${jetbrainsMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full bg-background text-foreground">
+    <html lang="fr" className={`${poppins.variable} ${jetbrainsMono.variable} h-full antialiased`}>
+      <body className="bg-background text-foreground min-h-full">
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
