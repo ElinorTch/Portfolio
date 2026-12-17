@@ -25,7 +25,7 @@ export default function Navbar() {
           ET<span className="text-accent">.</span>
         </Link>
 
-        <div className="flex flex-wrap items-center gap-6.5 text-[15px]">
+        <div className="flex flex-wrap items-center gap-6.5 text-sm">
           {navLinks.map(({ num, label, href, numClass }) => (
             <Link
               key={href}

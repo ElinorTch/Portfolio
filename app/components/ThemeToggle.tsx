@@ -1,5 +1,6 @@
 "use client";
 
+import { Moon, Sun1 } from "iconsax-react";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 
@@ -17,44 +18,9 @@ export default function ThemeToggle() {
     <button
       onClick={() => setTheme(isDark ? "light" : "dark")}
       aria-label={isDark ? "Passer en mode clair" : "Passer en mode sombre"}
-      className="border-border text-muted hover:border-border-hover hover:text-foreground flex size-9 items-center justify-center rounded-full border transition-colors"
+      className="flex size-9 items-center justify-center rounded-full border border-border text-muted transition-colors hover:border-border-hover hover:text-foreground"
     >
-      {isDark ? <SunIcon /> : <MoonIcon />}
+      {isDark ? <Sun1 size={16} color="currentColor" /> : <Moon size={16} color="currentColor" />}
     </button>
-  );
-}
-
-function SunIcon() {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <circle cx="12" cy="12" r="4" />
-      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
-    </svg>
-  );
-}
-
-function MoonIcon() {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-    </svg>
   );
 }
