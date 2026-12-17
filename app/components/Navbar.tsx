@@ -18,11 +18,14 @@ export default function Navbar() {
         aria-label="Navigation principale"
         className="mx-auto flex max-w-300 flex-wrap items-center justify-between gap-4 px-8 py-4.5"
       >
-        <Link
-          href="#accueil"
-          className="text-foreground font-mono text-lg font-medium no-underline"
-        >
-          ET<span className="text-accent">.</span>
+        <Link href="#accueil" className="no-underline">
+          <span className="flex items-baseline gap-0.5">
+            <span className="font-sans text-xl font-extralight tracking-[0.15em] text-foreground uppercase">
+              Elinor
+            </span>
+            <span className="font-mono text-xl font-bold text-accent">T</span>
+            <span className="font-mono text-xl font-bold text-orange">.</span>
+          </span>
         </Link>
 
         <div className="flex flex-wrap items-center gap-6.5 text-sm">
