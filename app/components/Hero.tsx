@@ -15,13 +15,13 @@ export default function Hero() {
       {/* Left column */}
       <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-7">
         {/* Status badge */}
-        <div className="inline-flex items-center gap-2.5 self-start rounded-full border border-(--color-accent-border) bg-(--color-accent-bg) px-3.5 py-2 font-mono text-xs text-foreground">
-          <span className="size-2 rounded-full bg-accent" />
+        <div className="text-foreground inline-flex items-center gap-2.5 self-start rounded-full border border-(--color-accent-border) bg-(--color-accent-bg) px-3.5 py-2 font-mono text-xs">
+          <span className="bg-accent size-2 rounded-full" />
           Ingénieur logiciel chez Société Générale
         </div>
 
         {/* Heading */}
-        <h1 className="m-0 text-[clamp(3.5rem,8vw,5.75rem)] font-bold leading-[0.95] tracking-[-0.03em]">
+        <h1 className="m-0 text-[clamp(3.5rem,8vw,5.75rem)] leading-[0.95] font-bold tracking-[-0.03em]">
           Elinor
           <br />
           <span className="text-accent">Tchamo</span>
@@ -29,14 +29,14 @@ export default function Hero() {
         </h1>
 
         {/* Subtitle */}
-        <p className="font-mono text-base text-blue">
+        <p className="text-blue font-mono text-base">
           {"// ingénieur en génie logiciel · full stack"}
         </p>
 
         {/* Bio */}
-        <p className="max-w-130 text-lg text-secondary">
+        <p className="text-secondary max-w-130 text-lg">
           J&apos;aime transformer les problèmes en solutions.{" "}
-          <strong className="font-semibold text-foreground">
+          <strong className="text-foreground font-semibold">
             Concevoir, coder, déployer : chaque étape est un défi renouvelé.
           </strong>
         </p>
@@ -45,14 +45,14 @@ export default function Hero() {
         <div className="flex flex-wrap gap-3 pt-2">
           <Link
             href="#realisations"
-            className="inline-flex min-h-12 items-center gap-2 rounded-full border border-(--color-accent-border) bg-(--color-accent-bg) px-6 py-3.5 text-sm font-semibold text-accent no-underline transition-colors hover:bg-(--color-accent-bg-md)"
+            className="text-accent inline-flex min-h-12 items-center gap-2 rounded-full border border-(--color-accent-border) bg-(--color-accent-bg) px-6 py-3.5 text-sm font-semibold no-underline transition-colors hover:bg-(--color-accent-bg-md)"
           >
             Voir mes réalisations
             <ArrowRight size={16} color="currentColor" aria-hidden="true" />
           </Link>
           <Link
             href="#cv"
-            className="inline-flex min-h-12 items-center gap-2 rounded-full border border-border-hover px-6 py-3.5 text-sm font-medium text-foreground no-underline transition-colors hover:border-muted"
+            className="border-border-hover text-foreground hover:border-muted inline-flex min-h-12 items-center gap-2 rounded-full border px-6 py-3.5 text-sm font-medium no-underline transition-colors"
           >
             <Receive size={16} color="currentColor" aria-hidden="true" />
             Télécharger mon CV
@@ -67,7 +67,7 @@ export default function Hero() {
               href={href}
               target={href.startsWith("http") ? "_blank" : undefined}
               rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-              className="text-muted no-underline transition-colors hover:text-foreground"
+              className="text-muted hover:text-foreground no-underline transition-colors"
             >
               {label} ↗
             </a>
@@ -81,19 +81,19 @@ export default function Hero() {
           {/* Decorative shapes */}
           <div
             aria-hidden="true"
-            className="absolute -bottom-5 -right-5 size-full rounded-[1.75rem] bg-accent/10"
+            className="bg-accent/10 absolute -right-5 -bottom-5 size-full rounded-[1.75rem]"
           />
           <div
             aria-hidden="true"
-            className="absolute -left-7 -top-7 size-24 rounded-full bg-accent/20"
+            className="bg-accent/20 absolute -top-7 -left-7 size-24 rounded-full"
           />
           <div
             aria-hidden="true"
-            className="absolute -right-3.5 top-2/5 size-7 rotate-[18deg] rounded-lg bg-blue/30"
+            className="bg-blue/30 absolute top-2/5 -right-3.5 size-7 rotate-[18deg] rounded-lg"
           />
 
           {/* Gradient border card */}
-          <div className="relative rotate-1 rounded-[1.75rem] bg-gradient-to-br from-accent/50 via-blue/30 to-purple/40 p-0.5">
+          <div className="from-accent/50 via-blue/30 to-purple/40 relative rotate-1 rounded-[1.75rem] bg-gradient-to-br p-0.5">
             <div className="overflow-hidden rounded-[1.65rem]">
               <Image
                 src="/avatar.png"

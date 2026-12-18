@@ -20,11 +20,11 @@ export default function Navbar() {
       >
         <Link href="#accueil" className="no-underline">
           <span className="flex items-baseline gap-0.5">
-            <span className="font-sans text-xl font-extralight tracking-[0.15em] text-foreground uppercase">
+            <span className="text-foreground font-sans text-xl font-extralight tracking-[0.15em] uppercase">
               Elinor
             </span>
-            <span className="font-mono text-xl font-bold text-accent">T</span>
-            <span className="font-mono text-xl font-bold text-orange">.</span>
+            <span className="text-accent font-mono text-xl font-bold">T</span>
+            <span className="text-orange font-mono text-xl font-bold">.</span>
           </span>
         </Link>
 

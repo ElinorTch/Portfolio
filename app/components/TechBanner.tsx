@@ -29,8 +29,8 @@ function TechItems() {
 export default function TechBanner() {
   return (
     <div className="overflow-hidden py-5">
-      <div className="rotate-[-1.2deg] border-y border-accent/20 bg-accent/8 py-4">
-        <div className="flex animate-marquee items-center whitespace-nowrap font-semibold text-[1.1rem] tracking-[-0.01em]">
+      <div className="border-accent/20 bg-accent/8 rotate-[-1.2deg] border-y py-4">
+        <div className="animate-marquee flex items-center text-[1.1rem] font-semibold tracking-[-0.01em] whitespace-nowrap">
           {/* Duplicate content for seamless loop */}
           <TechItems />
           <TechItems />

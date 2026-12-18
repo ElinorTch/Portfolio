@@ -1,6 +1,8 @@
+import About from "./components/About";
 import Hero from "./components/Hero";
 import Navbar from "./components/Navbar";
 import TechBanner from "./components/TechBanner";
+import Tools from "./components/Tools";
 
 export default function Home() {
   return (
@@ -11,6 +13,10 @@ export default function Home() {
           <Hero />
         </div>
         <TechBanner />
+        <div className="mx-auto w-full max-w-300 px-8">
+          <About />
+          <Tools />
+        </div>
       </main>
     </div>
   );
