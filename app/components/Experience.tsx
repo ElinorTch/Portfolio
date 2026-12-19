@@ -1,45 +1,54 @@
+import Image from "next/image";
+
 type ExpColor = "accent" | "blue" | "purple" | "orange";
 
-const colorMap: Record<ExpColor, { numText: string; tag: string; border: string; dot: string }> = {
+const colorMap: Record<
+  ExpColor,
+  { numText: string; tag: string; border: string; badge: string }
+> = {
   accent: {
     numText: "text-accent",
     tag: "bg-accent/12 text-accent",
     border: "border-accent/25",
-    dot: "bg-accent",
+    badge: "bg-accent/16 text-accent",
   },
   blue: {
     numText: "text-blue",
     tag: "bg-blue/12 text-blue",
     border: "border-blue/25",
-    dot: "bg-blue",
+    badge: "bg-blue/16 text-blue",
   },
   purple: {
     numText: "text-purple",
     tag: "bg-purple/12 text-purple",
     border: "border-purple/25",
-    dot: "bg-purple",
+    badge: "bg-purple/16 text-purple",
   },
   orange: {
     numText: "text-orange",
     tag: "bg-orange/12 text-orange",
     border: "border-orange/25",
-    dot: "bg-orange",
+    badge: "bg-orange/16 text-orange",
   },
 };
 
 interface Exp {
   company: string;
+  abbr: string;
   role: string;
   stack: string;
   period: string;
   color: ExpColor;
   tags: string[];
   bullets: string[];
+  logo: string | null;
+  website: string | null;
 }
 
 const experiences: Exp[] = [
   {
     company: "Société Générale",
+    abbr: "SG",
     role: "Ingénieur Full Stack",
     stack: "Java · React · PostgreSQL",
     period: "Sept. 2026 — Présent",
@@ -51,9 +60,12 @@ const experiences: Exp[] = [
       "Renforcement de la qualité logicielle : tests unitaires et d'intégration, analyse statique via SonarQube et JFrog.",
       "Travail en méthodologie Agile/Scrum dans un environnement bancaire réglementé.",
     ],
+    logo: null, // place logo at /public/logos/sg.png
+    website: null, // e.g. "https://www.societegenerale.com"
   },
   {
     company: "Assystem",
+    abbr: "AS",
     role: "Ingénieur Full Stack",
     stack: "Java · Angular · PostgreSQL",
     period: "Sept. 2025 — Août 2026",
@@ -65,9 +77,12 @@ const experiences: Exp[] = [
       "Migration d'une application desktop vers une solution web.",
       "Animation de réunions, ateliers de cadrage et mise en place de SonarQube dans la chaîne CI.",
     ],
+    logo: null, // place logo at /public/logos/assystem.png
+    website: null, // e.g. "https://www.assystem.com"
   },
   {
     company: "France Paratonnerres",
+    abbr: "FP",
     role: "Développeur Full Stack",
     stack: "Java · Angular · PostgreSQL",
     period: "Avr. 2025 — Sept. 2025",
@@ -79,9 +94,12 @@ const experiences: Exp[] = [
       "Mise en place d'un pipeline CI/CD GitLab (build, tests, déploiement web).",
       "Notifications en temps réel via RabbitMQ pour la gestion des versions de l'application desktop.",
     ],
+    logo: null, // place logo at /public/logos/fp.png
+    website: null,
   },
   {
     company: "MBOA Digital",
+    abbr: "MB",
     role: "Développeur Full Stack",
     stack: "NestJS · Angular · React",
     period: "Avr. 2024 — Août 2024",
@@ -93,6 +111,8 @@ const experiences: Exp[] = [
       "Pipelines CI/CD Bitbucket : intégration continue, tests automatisés, déploiements cloud.",
       "Participation active aux cérémonies Agile (daily, sprint planning, rétrospectives).",
     ],
+    logo: null, // place logo at /public/logos/mboa.png
+    website: null,
   },
 ];
 
@@ -112,27 +132,45 @@ export default function Experience() {
       </div>
 
       <div className="flex flex-col gap-5">
-        {experiences.map(({ company, role, stack, period, color, tags, bullets }) => {
+        {experiences.map(({ company, abbr, role, stack, period, color, tags, bullets, logo, website }) => {
           const c = colorMap[color];
           return (
             <article
               key={company}
               className={`bg-surface/40 rounded-[1.25rem] border p-8 ${c.border}`}
             >
+              {/* Header: logo + company info + period */}
               <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
-                <div>
-                  <div className="mb-1 flex items-center gap-2.5">
-                    <span className={`size-2 shrink-0 rounded-full ${c.dot}`} />
+                <div className="flex items-center gap-3">
+                  {/* Logo or abbr badge */}
+                  {logo ? (
+                    <Image
+                      src={logo}
+                      alt={`Logo ${company}`}
+                      width={40}
+                      height={40}
+                      className="shrink-0 rounded-lg object-contain"
+                    />
+                  ) : (
+                    <span
+                      className={`inline-flex size-10 shrink-0 items-center justify-center rounded-lg font-mono text-xs font-bold ${c.badge}`}
+                    >
+                      {abbr}
+                    </span>
+                  )}
+
+                  <div>
                     <h3 className="m-0 text-[1.25rem] font-semibold">{company}</h3>
+                    <p className="text-secondary m-0 font-mono text-sm">
+                      {role} · {stack}
+                    </p>
                   </div>
-                  <p className="text-secondary m-0 pl-4.5 font-mono text-sm">
-                    {role} · {stack}
-                  </p>
                 </div>
                 <span className={`shrink-0 font-mono text-xs ${c.numText}`}>{period}</span>
               </div>
 
-              <div className="mb-5 flex flex-wrap gap-2 pl-4.5">
+              {/* Tags */}
+              <div className="mb-5 flex flex-wrap gap-2">
                 {tags.map((tag) => (
                   <span key={tag} className={`rounded-md px-2.5 py-1 font-mono text-xs ${c.tag}`}>
                     {tag}
@@ -140,11 +178,27 @@ export default function Experience() {
                 ))}
               </div>
 
-              <ul className="text-secondary m-0 flex list-disc flex-col gap-1.5 pl-9 text-sm">
+              {/* Bullets */}
+              <ul className="text-secondary m-0 flex list-disc flex-col gap-1.5 pl-5 text-sm">
                 {bullets.map((bullet) => (
                   <li key={bullet}>{bullet}</li>
                 ))}
               </ul>
+
+              {/* Website link */}
+              {website && (
+                <div className="mt-5 border-t border-current/10 pt-4">
+                  <a
+                    href={website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex items-center gap-1.5 font-mono text-xs no-underline transition-opacity hover:opacity-70 ${c.numText}`}
+                  >
+                    {website.replace(/^https?:\/\/(www\.)?/, "")}
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              )}
             </article>
           );
         })}
