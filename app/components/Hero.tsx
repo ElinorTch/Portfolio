@@ -50,13 +50,14 @@ export default function Hero() {
             Voir mes réalisations
             <ArrowRight size={16} color="currentColor" aria-hidden="true" />
           </Link>
-          <Link
-            href="#cv"
+          <a
+            href="/cv.pdf"
+            download
             className="border-border-hover text-foreground hover:border-muted inline-flex min-h-12 items-center gap-2 rounded-full border px-6 py-3.5 text-sm font-medium no-underline transition-colors"
           >
             <Receive size={16} color="currentColor" aria-hidden="true" />
             Télécharger mon CV
-          </Link>
+          </a>
         </div>
 
         {/* Social links */}

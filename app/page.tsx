@@ -1,6 +1,10 @@
 import About from "./components/About";
+import Contact from "./components/Contact";
+import Experience from "./components/Experience";
+import Footer from "./components/Footer";
 import Hero from "./components/Hero";
 import Navbar from "./components/Navbar";
+import Projects from "./components/Projects";
 import TechBanner from "./components/TechBanner";
 import Tools from "./components/Tools";
 
@@ -16,8 +20,12 @@ export default function Home() {
         <div className="mx-auto w-full max-w-300 px-8">
           <About />
           <Tools />
+          <Experience />
+          <Projects />
+          <Contact />
         </div>
       </main>
+      <Footer />
     </div>
   );
 }

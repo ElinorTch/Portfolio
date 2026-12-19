@@ -40,12 +40,13 @@ export default function Navbar() {
             </Link>
           ))}
 
-          <Link
-            href="#cv"
+          <a
+            href="/cv.pdf"
+            download
             className="bg-foreground text-background inline-flex min-h-11 items-center rounded-full px-4.5 py-2.5 text-sm font-semibold no-underline"
           >
             Mon CV
-          </Link>
+          </a>
 
           <ThemeToggle />
         </div>
