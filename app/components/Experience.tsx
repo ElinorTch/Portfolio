@@ -60,8 +60,8 @@ const experiences: Exp[] = [
       "Renforcement de la qualité logicielle : tests unitaires et d'intégration, analyse statique via SonarQube et JFrog.",
       "Travail en méthodologie Agile/Scrum dans un environnement bancaire réglementé.",
     ],
-    logo: null, // place logo at /public/logos/sg.png
-    website: null, // e.g. "https://www.societegenerale.com"
+    logo: "/logos/sg.jpg", // place logo at /public/logos/sg.png
+    website: "https://www.societegenerale.com/fr", // e.g. "https://www.societegenerale.com"
   },
   {
     company: "Assystem",
@@ -77,8 +77,8 @@ const experiences: Exp[] = [
       "Migration d'une application desktop vers une solution web.",
       "Animation de réunions, ateliers de cadrage et mise en place de SonarQube dans la chaîne CI.",
     ],
-    logo: null, // place logo at /public/logos/assystem.png
-    website: null, // e.g. "https://www.assystem.com"
+    logo: "/logos/assystem.png", // place logo at /public/logos/assystem.png
+    website: "https://www.assystem.com/fr/", // e.g. "https://www.assystem.com"
   },
   {
     company: "France Paratonnerres",
@@ -94,8 +94,8 @@ const experiences: Exp[] = [
       "Mise en place d'un pipeline CI/CD GitLab (build, tests, déploiement web).",
       "Notifications en temps réel via RabbitMQ pour la gestion des versions de l'application desktop.",
     ],
-    logo: null, // place logo at /public/logos/fp.png
-    website: null,
+    logo: "/logos/fp.png", // place logo at /public/logos/fp.png`
+    website: "https://www.france-paratonnerres.com/",
   },
   {
     company: "MBOA Digital",
@@ -111,8 +111,8 @@ const experiences: Exp[] = [
       "Pipelines CI/CD Bitbucket : intégration continue, tests automatisés, déploiements cloud.",
       "Participation active aux cérémonies Agile (daily, sprint planning, rétrospectives).",
     ],
-    logo: null, // place logo at /public/logos/mboa.png
-    website: null,
+    logo: "/logos/mboadigital.jpg", // place logo at /public/logos/mboa.png
+    website: "https://mboadigital.tech/home",
   },
 ];
 
@@ -127,7 +127,7 @@ export default function Experience() {
           </h2>
         </div>
         <p className="text-muted m-0 max-w-115">
-          Quatre missions, du startup au grand groupe, sur des stacks et des enjeux variés.
+          Quatre missions, sur des stacks et des enjeux variés.
         </p>
       </div>
 
