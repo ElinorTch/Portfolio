@@ -23,10 +23,14 @@ const groups: TechGroup[] = [
     label: "Au quotidien",
     items: [
       { abbr: "Jv", label: "Java" },
+      { abbr: "Nt", label: "NestJs" },
       { abbr: "Sb", label: "Spring Boot" },
       { abbr: "Re", label: "React" },
+      { abbr: "Rx", label: "Redux" },
       { abbr: "Pg", label: "PostgreSQL" },
       { abbr: "Gt", label: "Git" },
+      { abbr: "Jk", label: "Jenkins" },
+      { abbr: "Sq", label: "SonarQube" },
     ],
   },
   {
@@ -34,21 +38,14 @@ const groups: TechGroup[] = [
     label: "À l'aise",
     items: [
       { abbr: "Ng", label: "Angular" },
-      { abbr: "Vu", label: "Vue.js" },
-      { abbr: "Py", label: "Python" },
-      { abbr: "Dj", label: "Django" },
-      { abbr: "Fa", label: "FastAPI" },
-      { abbr: "Ju", label: "JUnit" },
-      { abbr: "Pt", label: "Pytest" },
     ],
   },
   {
     color: "purple",
     label: "Déjà utilisé",
     items: [
-      { abbr: "Ns", label: "NestJS" },
-      { abbr: "To", label: "TypeORM" },
-      { abbr: "Rn", label: "React Native" },
+      { abbr: "Pt", label: "Python" },
+      { abbr: "Vu", label: "Vue.js" },
     ],
   },
 ];
@@ -104,21 +101,13 @@ export default function Tools() {
             <span className="text-yellow">&quot;Société Générale&quot;</span>
             {",\n"}
             {"  "}
-            <span className="text-blue">&quot;école&quot;</span>
-            {": "}
-            <span className="text-yellow">&quot;Epitech Lille&quot;</span>
-            {",\n"}
-            {"  "}
             <span className="text-blue">&quot;focus&quot;</span>
             {": [\n"}
             {"    "}
             <span className="text-purple">&quot;back-end Java&quot;</span>
             {",\n"}
             {"    "}
-            <span className="text-purple">&quot;front React&quot;</span>
-            {",\n"}
-            {"    "}
-            <span className="text-purple">&quot;migrations&quot;</span>
+            <span className="text-purple">&quot;front Angular ou React&quot;</span>
             {"\n"}
             {"  ]\n"}
             {"}\n"}
