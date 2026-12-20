@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-type ProjColor = "accent" | "blue" | "purple" | "orange";
+type ProjColor = "accent" | "blue" | "purple" | "orange" | "yellow";
 
 const colorMap: Record<
   ProjColor,
@@ -46,6 +46,16 @@ const colorMap: Record<
     placeholder: "from-orange/18 via-orange/6 to-transparent",
     dot: "bg-orange",
   },
+  yellow: {
+    letter: "text-yellow",
+    comment: "text-yellow",
+    tag: "bg-yellow/12 text-yellow",
+    meta: "text-yellow/60",
+    border: "border-yellow/20",
+    link: "text-yellow hover:opacity-70",
+    placeholder: "from-yellow/18 via-yellow/6 to-transparent",
+    dot: "bg-yellow",
+  },
 };
 
 interface ProjectImage {
@@ -61,9 +71,11 @@ interface Project {
   type: string;
   team: string;
   context: string;
+  featuresLabel?: string;
   features: string[];
   tags: string[];
   images: ProjectImage[];
+  imageLayout?: "stack" | "row" | "row-staggered";
   github: string | null;
   demo: string | null;
 }
@@ -71,11 +83,61 @@ interface Project {
 const projects: Project[] = [
   {
     letter: "A",
+    color: "yellow",
+    title: "Flexyri",
+    company: "Projet personnel",
+    type: "SaaS · Gestion de bureaux flex office",
+    team: "En binôme, deux ingénieurs logiciels",
+    context:
+      "Les bureaux ne sont jamais pleins ni vides en même temps, et les tableurs partagés ne suivent plus le rythme. Flexyri centralise la gestion du flex office : réservations, règles de présence, visibilité d'équipe.",
+    featuresLabel: "// ce que ça fait",
+    features: [
+      "Réservation de postes et places de parking sur un plan interactif, avec favoris",
+      "Vue hebdomadaire de l'organisation : bureau, télétravail ou absence, par jour",
+      "Règles de présence paramétrables (ex. 3 jours/semaine) avec suivi d'équipe",
+      "Réservations récurrentes (ex. mardis et jeudis) et support multi-tenant",
+      "Interface disponible en 8 langues",
+    ],
+    tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "NestJS", "PostgreSQL", "Cloudflare Workers"],
+    images: [
+      { src: "/projects/flexyri-espaces.png", caption: "Plan de l'étage avec réservation des postes disponibles" },
+      { src: "/projects/flexyri-semaine.png", caption: "Vue hebdomadaire de l'organisation de l'équipe" },
+    ],
+    github: null,
+    demo: "https://flexyri.com",
+  },
+  {
+    letter: "B",
     color: "accent",
+    title: "Colifast",
+    company: "Projet personnel",
+    type: "Application mobile & web · Livraison de colis",
+    team: "En équipe de 3 développeurs",
+    context:
+      "Plateforme de livraison de colis permettant aux expéditeurs d'envoyer et aux livreurs de gérer leurs courses, avec suivi en temps réel et applications dédiées pour chaque profil.",
+    featuresLabel: "// ce que ça fait",
+    features: [
+      "Processus d'envoi de colis en 3 étapes, guidé et intuitif",
+      "Suivi en temps réel du colis jusqu'à la porte, avec informations sur le livreur",
+      "Système de notation des livreurs après chaque livraison",
+      "Applications dédiées expéditeur et livreur, plus interface web",
+    ],
+    tags: ["Expo", "React Native", "Spring Boot", "Java 21", "Turborepo"],
+    images: [
+      { src: "/projects/colifast-expedier.png", caption: "Formulaire d'envoi de colis — étape 2" },
+      { src: "/projects/colifast-suivi.png", caption: "Suivi de livraison en temps réel avec détails du livreur" },
+    ],
+    imageLayout: "row-staggered",
+    github: null,
+    demo: null,
+  },
+  {
+    letter: "C",
+    color: "blue",
     title: "Entrée en relation client",
     company: "Société Générale",
     type: "Application bancaire",
-    team: "Équipe Agile / Scrum, environnement réglementé",
+    team: "Équipe de 10 membres, Agile / Scrum, environnement réglementé",
     context:
       "Maintenance et évolution des applications de gestion des flux d'entrée en relation client pour une grande banque française, avec refonte progressive des socles techniques.",
     features: [
@@ -83,19 +145,15 @@ const projects: Project[] = [
       "Migration des socles techniques : montée de version Java / Spring Boot et dépendances React",
       "Renforcement de la qualité : tests unitaires JUnit, intégration Jest, analyse statique via SonarQube et JFrog",
     ],
-    tags: ["Java 21", "Spring Boot", "React", "PostgreSQL", "JUnit", "SonarQube", "JFrog"],
+    tags: ["Java 21", "Spring Boot", "React", "Redux", "Jenkins", "PostgreSQL", "JUnit", "SonarQube", "JFrog"],
     images: [],
-    // images: [
-    //   { src: "/projects/sg-1.png", caption: "Vue du formulaire d'entrée en relation" },
-    //   { src: "/projects/sg-2.png", caption: "Dashboard de suivi des dossiers" },
-    // ],
     github: null,
     demo: null,
   },
   {
-    letter: "B",
-    color: "blue",
-    title: "Suite d'opérations internes",
+    letter: "D",
+    color: "purple",
+    title: "APX",
     company: "Assystem",
     type: "Outillage interne, standardisation des process",
     team: "Projet en autonomie, coordination équipes métier",
@@ -109,18 +167,15 @@ const projects: Project[] = [
     ],
     tags: ["Java", "Spring Boot", "Angular", "PostgreSQL", "SonarQube", "GitLab CI/CD"],
     images: [],
-    // images: [
-    //   { src: "/projects/assystem-1.png", caption: "Interface de standardisation des process" },
-    // ],
     github: null,
     demo: null,
   },
   {
-    letter: "C",
-    color: "purple",
-    title: "Gestionnaire de licences",
+    letter: "E",
+    color: "orange",
+    title: "IoniExpert",
     company: "France Paratonnerres",
-    type: "Application web & desktop, gestion de licences",
+    type: "Application web & desktop, analyse de risques foudre",
     team: "Projet en autonomie, contact direct utilisateurs finaux",
     context:
       "Conception from-scratch d'un système de gestion de licences couvrant à la fois une interface web pour les administrateurs et une application desktop pour les techniciens terrain.",
@@ -132,17 +187,13 @@ const projects: Project[] = [
     ],
     tags: ["Java", "Spring Boot", "Angular", "JavaFX", "RabbitMQ", "GitLab CI/CD"],
     images: [],
-    // images: [
-    //   { src: "/projects/fp-1.png", caption: "Vue de gestion des licences" },
-    //   { src: "/projects/fp-2.png", caption: "Application desktop JavaFX" },
-    // ],
     github: null,
     demo: null,
   },
   {
-    letter: "D",
-    color: "orange",
-    title: "Plateforme SaaS en monorepo",
+    letter: "F",
+    color: "accent",
+    title: "Coworkz",
     company: "MBOA Digital",
     type: "Plateforme SaaS, infrastructure cloud serverless",
     team: "Équipe de 4 développeurs, cérémonies Agile",
@@ -155,9 +206,6 @@ const projects: Project[] = [
     ],
     tags: ["NestJS", "Angular", "React", "AWS", "Bitbucket CI/CD", "Monorepo"],
     images: [],
-    // images: [
-    //   { src: "/projects/mboa-1.png", caption: "Vue principale de la plateforme" },
-    // ],
     github: null,
     demo: null,
   },
@@ -181,7 +229,7 @@ export default function Projects() {
 
       {/* Project articles */}
       <div className="flex flex-col">
-        {projects.map(({ letter, color, title, company, type, team, context, features, tags, images, github, demo }, idx) => {
+        {projects.map(({ letter, color, title, company, type, team, context, featuresLabel, features, tags, images, imageLayout, github, demo }, idx) => {
           const c = colorMap[color];
           const hasLinks = github !== null || demo !== null;
           const isLast = idx === projects.length - 1;
@@ -223,25 +271,146 @@ export default function Projects() {
                 </div>
               </div>
 
-              {/* Main content: text left + photos right */}
-              <div className="flex flex-wrap items-start gap-12">
+              {/* Main content */}
+              {images.length > 0 ? (
+                /* — WITH images: context + features in left col, photos in right col — */
+                <div className="flex flex-wrap items-start gap-12">
 
-                {/* Left column: text + tags + links */}
-                <div className="flex min-w-0 flex-[1_1_26rem] flex-col gap-7">
-                  {/* Context */}
-                  <div>
-                    <p className={`m-0 mb-2 font-mono text-sm font-medium ${c.comment}`}>
-                      {"// le contexte"}
-                    </p>
-                    <p className="text-secondary m-0 text-[0.9375rem] leading-relaxed">
-                      {context}
-                    </p>
+                  {/* Left: context + features + tags + links */}
+                  <div className="flex min-w-0 flex-[1_1_26rem] flex-col gap-7">
+                    <div>
+                      <p className={`m-0 mb-2 font-mono text-sm font-medium ${c.comment}`}>{"// le contexte"}</p>
+                      <p className="text-secondary m-0 text-[0.9375rem] leading-relaxed">{context}</p>
+                    </div>
+                    <div>
+                      <p className={`m-0 mb-3 font-mono text-sm font-medium ${c.comment}`}>
+                        {featuresLabel ?? "// ce que j'y ai fait"}
+                      </p>
+                      <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
+                        {features.map((f) => (
+                          <li key={f} className="text-secondary flex items-start gap-3 text-[0.9375rem]">
+                            <span className={`mt-[0.45rem] size-1.5 shrink-0 rounded-full ${c.dot} opacity-70`} />
+                            {f}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      {tags.map((tag) => (
+                        <span key={tag} className={`rounded-md px-2.5 py-1 font-mono text-xs ${c.tag}`}>{tag}</span>
+                      ))}
+                    </div>
+                    {hasLinks && (
+                      <div className="flex gap-5">
+                        {github && (
+                          <a href={github} target="_blank" rel="noopener noreferrer"
+                            className={`inline-flex items-center gap-1.5 font-mono text-xs no-underline transition-opacity ${c.link}`}>
+                            GitHub ↗
+                          </a>
+                        )}
+                        {demo && (
+                          <a href={demo} target="_blank" rel="noopener noreferrer"
+                            className={`inline-flex items-center gap-1.5 font-mono text-xs no-underline transition-opacity ${c.link}`}>
+                            Démo live ↗
+                          </a>
+                        )}
+                      </div>
+                    )}
                   </div>
 
+                  {/* Right: photos */}
+                <div className="flex min-w-0 flex-[1_1_22rem] flex-col">
+                  {images.length > 0 && (
+                    <>
+                      {/* Stack: web screenshots, clean avec ombre */}
+                      {(!imageLayout || imageLayout === "stack") && (
+                        <div className="flex flex-col gap-5">
+                          {images.map((img, i) => (
+                            <figure key={i} className="border-surface-3 m-0 overflow-hidden rounded-2xl border shadow-md">
+                              <Image
+                                src={img.src}
+                                alt={img.caption ?? `${title} — capture ${i + 1}`}
+                                width={900}
+                                height={560}
+                                className="block w-full"
+                              />
+                              {img.caption && (
+                                <figcaption className="text-muted mt-2 px-1 font-mono text-xs">
+                                  {img.caption}
+                                </figcaption>
+                              )}
+                            </figure>
+                          ))}
+                        </div>
+                      )}
+
+                      {/* Row: côte à côte simple */}
+                      {imageLayout === "row" && (
+                        <div className="flex gap-4">
+                          {images.map((img, i) => (
+                            <figure key={i} className="border-surface-3 m-0 min-w-0 flex-1 overflow-hidden rounded-2xl border shadow-md">
+                              <Image
+                                src={img.src}
+                                alt={img.caption ?? `${title} — capture ${i + 1}`}
+                                width={400}
+                                height={700}
+                                className="block w-full"
+                              />
+                              {img.caption && (
+                                <figcaption className="text-muted mt-2 font-mono text-xs">
+                                  {img.caption}
+                                </figcaption>
+                              )}
+                            </figure>
+                          ))}
+                        </div>
+                      )}
+
+                      {/* Row staggered: captures mobiles en portrait, décalées */}
+                      {imageLayout === "row-staggered" && (
+                        <div className="flex items-start gap-4 pt-6 pb-10">
+                          {images.map((img, i) => (
+                            <div key={i} className="min-w-0 flex-1">
+                              <figure
+                                className={`border-surface-3 m-0 overflow-hidden rounded-2xl border shadow-xl ${
+                                  i % 2 === 0 ? "translate-y-5" : "-translate-y-3"
+                                }`}
+                              >
+                                <Image
+                                  src={img.src}
+                                  alt={img.caption ?? `${title} — capture ${i + 1}`}
+                                  width={390}
+                                  height={844}
+                                  className="block w-full"
+                                />
+                              </figure>
+                              {img.caption && (
+                                <p className={`text-muted mt-3 font-mono text-xs ${i % 2 === 0 ? "translate-y-5" : "-translate-y-3"}`}>
+                                  {img.caption}
+                                </p>
+                              )}
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </>
+                  )}
+                </div>
+
+              </div>
+            ) : (
+              /* — WITHOUT images: context left | features right, tags full width below — */
+              <div className="flex flex-col gap-8">
+                <div className="flex flex-wrap items-start gap-12">
+                  {/* Context */}
+                  <div className="flex min-w-0 flex-[1_1_22rem] flex-col gap-3">
+                    <p className={`m-0 font-mono text-sm font-medium ${c.comment}`}>{"// le contexte"}</p>
+                    <p className="text-secondary m-0 text-[0.9375rem] leading-relaxed">{context}</p>
+                  </div>
                   {/* Features */}
-                  <div>
-                    <p className={`m-0 mb-3 font-mono text-sm font-medium ${c.comment}`}>
-                      {"// ce que ça fait"}
+                  <div className="flex min-w-0 flex-[1_1_22rem] flex-col gap-3">
+                    <p className={`m-0 font-mono text-sm font-medium ${c.comment}`}>
+                      {featuresLabel ?? "// ce que j'y ai fait"}
                     </p>
                     <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
                       {features.map((f) => (
@@ -252,81 +421,33 @@ export default function Projects() {
                       ))}
                     </ul>
                   </div>
+                </div>
 
-                  {/* Tags */}
-                  <div className="flex flex-wrap gap-2">
-                    {tags.map((tag) => (
-                      <span key={tag} className={`rounded-md px-2.5 py-1 font-mono text-xs ${c.tag}`}>
-                        {tag}
-                      </span>
-                    ))}
+                {/* Tags — pleine largeur sous les deux colonnes */}
+                <div className="flex flex-wrap gap-2">
+                  {tags.map((tag) => (
+                    <span key={tag} className={`rounded-md px-2.5 py-1 font-mono text-xs ${c.tag}`}>{tag}</span>
+                  ))}
+                </div>
+
+                {hasLinks && (
+                  <div className="flex gap-5">
+                    {github && (
+                      <a href={github} target="_blank" rel="noopener noreferrer"
+                        className={`inline-flex items-center gap-1.5 font-mono text-xs no-underline transition-opacity ${c.link}`}>
+                        GitHub ↗
+                      </a>
+                    )}
+                    {demo && (
+                      <a href={demo} target="_blank" rel="noopener noreferrer"
+                        className={`inline-flex items-center gap-1.5 font-mono text-xs no-underline transition-opacity ${c.link}`}>
+                        Démo live ↗
+                      </a>
+                    )}
                   </div>
-
-                  {/* Links */}
-                  {hasLinks && (
-                    <div className="flex gap-5">
-                      {github && (
-                        <a
-                          href={github}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={`inline-flex items-center gap-1.5 font-mono text-xs no-underline transition-opacity ${c.link}`}
-                        >
-                          GitHub ↗
-                        </a>
-                      )}
-                      {demo && (
-                        <a
-                          href={demo}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={`inline-flex items-center gap-1.5 font-mono text-xs no-underline transition-opacity ${c.link}`}
-                        >
-                          Démo live ↗
-                        </a>
-                      )}
-                    </div>
-                  )}
-                </div>
-
-                {/* Right column: photos (stacked vertically) */}
-                <div className="flex min-w-0 flex-[1_1_22rem] flex-col gap-4">
-                  {images.length > 0 ? (
-                    images.map((img, i) => (
-                      <figure key={i} className="m-0 overflow-hidden rounded-[1rem]">
-                        <Image
-                          src={img.src}
-                          alt={img.caption ?? `${title} — capture ${i + 1}`}
-                          width={800}
-                          height={500}
-                          className="block w-full object-cover"
-                        />
-                        {img.caption && (
-                          <figcaption className="text-muted mt-2 font-mono text-xs">
-                            {img.caption}
-                          </figcaption>
-                        )}
-                      </figure>
-                    ))
-                  ) : (
-                    /* Gradient placeholder */
-                    <div
-                      className={`relative flex h-72 w-full items-center justify-center overflow-hidden rounded-[1rem] bg-gradient-to-br ${c.placeholder}`}
-                    >
-                      <span
-                        className={`pointer-events-none select-none font-mono text-[7rem] font-bold leading-none opacity-[0.08] ${c.letter}`}
-                        aria-hidden="true"
-                      >
-                        {letter}
-                      </span>
-                      <p className="text-muted absolute right-4 bottom-4 font-mono text-xs">
-                        screenshot à venir
-                      </p>
-                    </div>
-                  )}
-                </div>
-
+                )}
               </div>
+            )}
             </article>
           );
         })}
