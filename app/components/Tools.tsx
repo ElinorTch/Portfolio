@@ -38,6 +38,9 @@ const groups: TechGroup[] = [
     label: "À l'aise",
     items: [
       { abbr: "Ng", label: "Angular" },
+      { abbr: "Nd", label: "Node.js" },
+      { abbr: "Nd", label: "Node.js" },
+      { abbr: "Dk", label: "Docker" },
     ],
   },
   {
@@ -115,7 +118,7 @@ export default function Tools() {
             <span className="text-muted">:~$ </span>
             <span
               aria-hidden="true"
-              className="bg-accent animate-blink -mb-0.5 inline-block h-[1.0625rem] w-2"
+              className="bg-accent animate-blink -mb-0.5 inline-block h-4.25 w-2"
             />
           </pre>
         </div>

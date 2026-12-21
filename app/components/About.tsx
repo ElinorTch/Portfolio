@@ -9,10 +9,6 @@ export default function About() {
             Qui suis-je
           </h2>
         </div>
-        <p className="text-muted m-0 max-w-115">
-          Du frontend au cloud, en passant par l&apos;IA : je construis des systèmes pensés pour
-          durer.
-        </p>
       </div>
 
       {/* Bio */}

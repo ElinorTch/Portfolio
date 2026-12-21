@@ -90,7 +90,7 @@ const featured: Project[] = [
     team: "En binôme, deux ingénieurs logiciels",
     context:
       "Les bureaux ne sont jamais pleins ni vides en même temps, et les tableurs partagés ne suivent plus le rythme. Flexyri centralise la gestion du flex office : réservations, règles de présence, visibilité d'équipe.",
-    featuresLabel: "// ce que ça fait",
+    featuresLabel: "// ce que j'y ai fait",
     features: [
       "Réservation de postes et places de parking sur un plan interactif, avec favoris",
       "Vue hebdomadaire de l'organisation : bureau, télétravail ou absence, par jour",
@@ -115,7 +115,7 @@ const featured: Project[] = [
     team: "En équipe de 3 développeurs",
     context:
       "Plateforme de livraison de colis permettant aux expéditeurs d'envoyer et aux livreurs de gérer leurs courses, avec suivi en temps réel et applications dédiées pour chaque profil.",
-    featuresLabel: "// ce que ça fait",
+    featuresLabel: "// ce que j'y ai fait",
     features: [
       "Processus d'envoi de colis en 3 étapes, guidé et intuitif",
       "Suivi en temps réel du colis jusqu'à la porte, avec informations sur le livreur",
@@ -225,9 +225,6 @@ export default function Projects() {
             Réalisations
           </h2>
         </div>
-        <p className="text-muted m-0 max-w-115">
-          Les projets marquants de mes expériences professionnelles.
-        </p>
       </div>
 
       {/* Featured articles — A, B, C */}
@@ -448,7 +445,7 @@ export default function Projects() {
 
       {/* Other projects — D, E, F as cards */}
       <div className="mt-16">
-        <p className="text-muted mb-6 font-mono text-xs uppercase tracking-widest">// autres projets</p>
+        <p className="text-muted mb-6 font-mono text-xs uppercase tracking-widest">{"// autres projets"}</p>
         <div className="flex flex-wrap gap-5">
           {cards.map(({ letter, color, title, company, type, context, tags }) => {
             const c = colorMap[color];
