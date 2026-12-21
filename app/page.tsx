@@ -19,8 +19,8 @@ export default function Home() {
         <div className="mx-auto w-full max-w-300 px-8">
           <About />
           <Tools />
-          <Experience />
           <Projects />
+          <Experience />
           <Contact />
         </div>
       </main>
