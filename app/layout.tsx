@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { Poppins, JetBrains_Mono } from "next/font/google";
+import { DM_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import ThemeProvider from "./providers/ThemeProvider";
 
-const poppins = Poppins({
-  variable: "--font-poppins",
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
 });
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fr" className={`${poppins.variable} ${jetbrainsMono.variable} h-full antialiased scroll-smooth`}>
+    <html lang="fr" className={`${dmSans.variable} ${jetbrainsMono.variable} h-full antialiased scroll-smooth`}>
       <body className="bg-background text-foreground min-h-full">
         <ThemeProvider>{children}</ThemeProvider>
       </body>

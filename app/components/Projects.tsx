@@ -80,7 +80,7 @@ interface Project {
   demo: string | null;
 }
 
-const projects: Project[] = [
+const featured: Project[] = [
   {
     letter: "A",
     color: "yellow",
@@ -150,6 +150,9 @@ const projects: Project[] = [
     github: null,
     demo: null,
   },
+];
+
+const cards: Project[] = [
   {
     letter: "D",
     color: "purple",
@@ -227,12 +230,12 @@ export default function Projects() {
         </p>
       </div>
 
-      {/* Project articles */}
+      {/* Featured articles — A, B, C */}
       <div className="flex flex-col">
-        {projects.map(({ letter, color, title, company, type, team, context, featuresLabel, features, tags, images, imageLayout, github, demo }, idx) => {
+        {featured.map(({ letter, color, title, company, type, team, context, featuresLabel, features, tags, images, imageLayout, github, demo }, idx) => {
           const c = colorMap[color];
           const hasLinks = github !== null || demo !== null;
-          const isLast = idx === projects.length - 1;
+          const isLast = idx === featured.length - 1;
 
           return (
             <article
@@ -319,138 +322,161 @@ export default function Projects() {
                   </div>
 
                   {/* Right: photos */}
-                <div className="flex min-w-0 flex-[1_1_22rem] flex-col">
-                  {images.length > 0 && (
-                    <>
-                      {/* Stack: web screenshots, clean avec ombre */}
-                      {(!imageLayout || imageLayout === "stack") && (
-                        <div className="flex flex-col gap-5">
-                          {images.map((img, i) => (
-                            <figure key={i} className="border-surface-3 m-0 overflow-hidden rounded-2xl border shadow-md">
+                  <div className="flex min-w-0 flex-[1_1_22rem] flex-col">
+                    {(!imageLayout || imageLayout === "stack") && (
+                      <div className="flex flex-col gap-5">
+                        {images.map((img, i) => (
+                          <figure key={i} className="border-surface-3 m-0 overflow-hidden rounded-2xl border shadow-md">
+                            <Image
+                              src={img.src}
+                              alt={img.caption ?? `${title} — capture ${i + 1}`}
+                              width={900}
+                              height={560}
+                              className="block w-full"
+                            />
+                            {img.caption && (
+                              <figcaption className="text-muted mt-2 px-1 font-mono text-xs">
+                                {img.caption}
+                              </figcaption>
+                            )}
+                          </figure>
+                        ))}
+                      </div>
+                    )}
+
+                    {imageLayout === "row" && (
+                      <div className="flex gap-4">
+                        {images.map((img, i) => (
+                          <figure key={i} className="border-surface-3 m-0 min-w-0 flex-1 overflow-hidden rounded-2xl border shadow-md">
+                            <Image
+                              src={img.src}
+                              alt={img.caption ?? `${title} — capture ${i + 1}`}
+                              width={400}
+                              height={700}
+                              className="block w-full"
+                            />
+                            {img.caption && (
+                              <figcaption className="text-muted mt-2 font-mono text-xs">
+                                {img.caption}
+                              </figcaption>
+                            )}
+                          </figure>
+                        ))}
+                      </div>
+                    )}
+
+                    {imageLayout === "row-staggered" && (
+                      <div className="flex items-start gap-4 pt-6 pb-10">
+                        {images.map((img, i) => (
+                          <div key={i} className="min-w-0 flex-1">
+                            <figure
+                              className={`border-surface-3 m-0 overflow-hidden rounded-2xl border shadow-xl ${
+                                i % 2 === 0 ? "translate-y-5" : "-translate-y-3"
+                              }`}
+                            >
                               <Image
                                 src={img.src}
                                 alt={img.caption ?? `${title} — capture ${i + 1}`}
-                                width={900}
-                                height={560}
+                                width={390}
+                                height={844}
                                 className="block w-full"
                               />
-                              {img.caption && (
-                                <figcaption className="text-muted mt-2 px-1 font-mono text-xs">
-                                  {img.caption}
-                                </figcaption>
-                              )}
                             </figure>
-                          ))}
-                        </div>
-                      )}
+                            {img.caption && (
+                              <p className={`text-muted mt-3 font-mono text-xs ${i % 2 === 0 ? "translate-y-5" : "-translate-y-3"}`}>
+                                {img.caption}
+                              </p>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
 
-                      {/* Row: côte à côte simple */}
-                      {imageLayout === "row" && (
-                        <div className="flex gap-4">
-                          {images.map((img, i) => (
-                            <figure key={i} className="border-surface-3 m-0 min-w-0 flex-1 overflow-hidden rounded-2xl border shadow-md">
-                              <Image
-                                src={img.src}
-                                alt={img.caption ?? `${title} — capture ${i + 1}`}
-                                width={400}
-                                height={700}
-                                className="block w-full"
-                              />
-                              {img.caption && (
-                                <figcaption className="text-muted mt-2 font-mono text-xs">
-                                  {img.caption}
-                                </figcaption>
-                              )}
-                            </figure>
-                          ))}
-                        </div>
-                      )}
+                </div>
+              ) : (
+                /* — WITHOUT images: context left | features right, tags full width below — */
+                <div className="flex flex-col gap-8">
+                  <div className="flex flex-wrap items-start gap-12">
+                    <div className="flex min-w-0 flex-[1_1_22rem] flex-col gap-3">
+                      <p className={`m-0 font-mono text-sm font-medium ${c.comment}`}>{"// le contexte"}</p>
+                      <p className="text-secondary m-0 text-[0.9375rem] leading-relaxed">{context}</p>
+                    </div>
+                    <div className="flex min-w-0 flex-[1_1_22rem] flex-col gap-3">
+                      <p className={`m-0 font-mono text-sm font-medium ${c.comment}`}>
+                        {featuresLabel ?? "// ce que j'y ai fait"}
+                      </p>
+                      <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
+                        {features.map((f) => (
+                          <li key={f} className="text-secondary flex items-start gap-3 text-[0.9375rem]">
+                            <span className={`mt-[0.45rem] size-1.5 shrink-0 rounded-full ${c.dot} opacity-70`} />
+                            {f}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
 
-                      {/* Row staggered: captures mobiles en portrait, décalées */}
-                      {imageLayout === "row-staggered" && (
-                        <div className="flex items-start gap-4 pt-6 pb-10">
-                          {images.map((img, i) => (
-                            <div key={i} className="min-w-0 flex-1">
-                              <figure
-                                className={`border-surface-3 m-0 overflow-hidden rounded-2xl border shadow-xl ${
-                                  i % 2 === 0 ? "translate-y-5" : "-translate-y-3"
-                                }`}
-                              >
-                                <Image
-                                  src={img.src}
-                                  alt={img.caption ?? `${title} — capture ${i + 1}`}
-                                  width={390}
-                                  height={844}
-                                  className="block w-full"
-                                />
-                              </figure>
-                              {img.caption && (
-                                <p className={`text-muted mt-3 font-mono text-xs ${i % 2 === 0 ? "translate-y-5" : "-translate-y-3"}`}>
-                                  {img.caption}
-                                </p>
-                              )}
-                            </div>
-                          ))}
-                        </div>
+                  <div className="flex flex-wrap gap-2">
+                    {tags.map((tag) => (
+                      <span key={tag} className={`rounded-md px-2.5 py-1 font-mono text-xs ${c.tag}`}>{tag}</span>
+                    ))}
+                  </div>
+
+                  {hasLinks && (
+                    <div className="flex gap-5">
+                      {github && (
+                        <a href={github} target="_blank" rel="noopener noreferrer"
+                          className={`inline-flex items-center gap-1.5 font-mono text-xs no-underline transition-opacity ${c.link}`}>
+                          GitHub ↗
+                        </a>
                       )}
-                    </>
+                      {demo && (
+                        <a href={demo} target="_blank" rel="noopener noreferrer"
+                          className={`inline-flex items-center gap-1.5 font-mono text-xs no-underline transition-opacity ${c.link}`}>
+                          Démo live ↗
+                        </a>
+                      )}
+                    </div>
                   )}
                 </div>
-
-              </div>
-            ) : (
-              /* — WITHOUT images: context left | features right, tags full width below — */
-              <div className="flex flex-col gap-8">
-                <div className="flex flex-wrap items-start gap-12">
-                  {/* Context */}
-                  <div className="flex min-w-0 flex-[1_1_22rem] flex-col gap-3">
-                    <p className={`m-0 font-mono text-sm font-medium ${c.comment}`}>{"// le contexte"}</p>
-                    <p className="text-secondary m-0 text-[0.9375rem] leading-relaxed">{context}</p>
-                  </div>
-                  {/* Features */}
-                  <div className="flex min-w-0 flex-[1_1_22rem] flex-col gap-3">
-                    <p className={`m-0 font-mono text-sm font-medium ${c.comment}`}>
-                      {featuresLabel ?? "// ce que j'y ai fait"}
-                    </p>
-                    <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
-                      {features.map((f) => (
-                        <li key={f} className="text-secondary flex items-start gap-3 text-[0.9375rem]">
-                          <span className={`mt-[0.45rem] size-1.5 shrink-0 rounded-full ${c.dot} opacity-70`} />
-                          {f}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-
-                {/* Tags — pleine largeur sous les deux colonnes */}
-                <div className="flex flex-wrap gap-2">
-                  {tags.map((tag) => (
-                    <span key={tag} className={`rounded-md px-2.5 py-1 font-mono text-xs ${c.tag}`}>{tag}</span>
-                  ))}
-                </div>
-
-                {hasLinks && (
-                  <div className="flex gap-5">
-                    {github && (
-                      <a href={github} target="_blank" rel="noopener noreferrer"
-                        className={`inline-flex items-center gap-1.5 font-mono text-xs no-underline transition-opacity ${c.link}`}>
-                        GitHub ↗
-                      </a>
-                    )}
-                    {demo && (
-                      <a href={demo} target="_blank" rel="noopener noreferrer"
-                        className={`inline-flex items-center gap-1.5 font-mono text-xs no-underline transition-opacity ${c.link}`}>
-                        Démo live ↗
-                      </a>
-                    )}
-                  </div>
-                )}
-              </div>
-            )}
+              )}
             </article>
           );
         })}
+      </div>
+
+      {/* Other projects — D, E, F as cards */}
+      <div className="mt-16">
+        <p className="text-muted mb-6 font-mono text-xs uppercase tracking-widest">// autres projets</p>
+        <div className="flex flex-wrap gap-5">
+          {cards.map(({ letter, color, title, company, type, context, tags }) => {
+            const c = colorMap[color];
+            return (
+              <article
+                key={title}
+                className={`bg-surface/40 flex min-w-0 flex-[1_1_18rem] flex-col gap-4 rounded-[1.25rem] border p-6 ${c.border}`}
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <h3 className="m-0 text-base font-semibold leading-snug">{title}</h3>
+                    <p className={`m-0 mt-0.5 font-mono text-xs ${c.meta}`}>{company}</p>
+                  </div>
+                  <span className={`select-none font-mono text-3xl font-bold leading-none opacity-20 ${c.letter}`} aria-hidden="true">
+                    {letter}
+                  </span>
+                </div>
+                <p className="text-muted m-0 font-mono text-xs">{type}</p>
+                <p className="text-secondary m-0 text-sm leading-relaxed">{context}</p>
+                <div className="mt-auto flex flex-wrap gap-1.5 pt-1">
+                  {tags.map((tag) => (
+                    <span key={tag} className={`rounded-md px-2 py-0.5 font-mono text-xs ${c.tag}`}>{tag}</span>
+                  ))}
+                </div>
+              </article>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
