@@ -30,15 +30,18 @@ export default function Hero() {
 
         {/* Subtitle */}
         <p className="text-blue font-mono text-base">
-          {"// ingénieur en génie logiciel · full stack"}
+          {"// ingénieur en génie logiciel · full stack · devops"}
         </p>
 
         {/* Bio */}
         <p className="text-secondary max-w-130 text-lg">
-          J&apos;aime transformer les problèmes en solutions.{" "}
-          <strong className="text-foreground font-semibold">
-            Concevoir, coder, déployer : chaque étape est un défi renouvelé.
-          </strong>
+          {"Chez "}
+          <strong className="text-foreground font-semibold">Société Générale</strong>
+          {", je travaille sur les applications d’entrée en relation client. En parallèle, je travaille également sur "}
+          <strong className="text-foreground font-semibold">Flexyri</strong>
+          {", une application de gestion de bureaux flex office, et "}
+          <strong className="text-foreground font-semibold">Colifast</strong>
+          {", une app mobile de livraison de colis."}
         </p>
 
         {/* CTA buttons */}
