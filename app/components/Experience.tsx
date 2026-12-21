@@ -210,6 +210,25 @@ export default function Experience() {
           );
         })}
       </ol>
+
+      {/* Formation */}
+      <div className="border-border border-t pt-10">
+        <p className="text-muted mb-6 font-mono text-xs uppercase tracking-widest">{"// formation"}</p>
+        <ol className="border-border flex flex-col border-l">
+          <li className="relative pl-10 pb-8">
+            <span className="bg-accent absolute -left-1.5 top-1 size-3 rounded-full ring-4 ring-background" />
+            <p className="text-accent m-0 font-mono text-xs">2026 — 2028</p>
+            <p className="text-foreground m-0 mt-0.5 font-semibold">MSc Cloud Computing</p>
+            <p className="text-secondary m-0 text-sm">Epitech</p>
+          </li>
+          <li className="relative pl-10">
+            <span className="bg-blue absolute -left-1.5 top-1 size-3 rounded-full ring-4 ring-background" />
+            <p className="text-blue m-0 font-mono text-xs">jusqu&apos;en 2026</p>
+            <p className="text-foreground m-0 mt-0.5 font-semibold">Diplome d&apos;ingénieur Informatique</p>
+            <p className="text-secondary m-0 text-sm">3IL — Institut d&apos;Ingénierie Informatique de Limoges</p>
+          </li>
+        </ol>
+      </div>
     </section>
   );
 }

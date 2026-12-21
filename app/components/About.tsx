@@ -18,6 +18,9 @@ export default function About() {
       {/* Bio */}
       <div className="flex max-w-3xl flex-col gap-5">
         <p className="text-foreground text-xl leading-relaxed font-medium">
+          je suis tchamo elinor, ingénieur en informatique — je conçois et dev des solutions depuis assez longtemps.
+        </p>
+        <p className="text-foreground text-xl leading-relaxed font-medium">
           j&apos;aime apprendre, découvrir et créer de nouveaux systèmes - du{" "}
           <span className="text-accent">dev</span> au{" "}
           <span className="text-blue">cloud</span>, en passant par de l&apos;
