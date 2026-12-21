@@ -10,7 +10,7 @@ import Tools from "./components/Tools";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen flex-col overflow-x-hidden">
+    <div className="flex min-h-screen flex-col overflow-x-clip">
       <Navbar />
       <main className="flex-1">
         <div className="mx-auto w-full max-w-300 px-8">
