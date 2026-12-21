@@ -4,10 +4,10 @@ import Link from "next/link";
 import ThemeToggle from "./ThemeToggle";
 
 const navLinks = [
-  { num: "01", label: "À propos", href: "#apropos", numClass: "text-accent" },
+  { num: "01", label: "Qui suis-je", href: "#apropos", numClass: "text-accent" },
   { num: "02", label: "Outils", href: "#outils", numClass: "text-blue" },
-  { num: "03", label: "Expériences", href: "#experiences", numClass: "text-purple" },
-  { num: "04", label: "Réalisations", href: "#realisations", numClass: "text-orange" },
+  { num: "03", label: "Réalisations", href: "#realisations", numClass: "text-purple" },
+  { num: "04", label: "Parcours", href: "#experiences", numClass: "text-orange" },
   { num: "05", label: "Contact", href: "#contact", numClass: "text-yellow" },
 ];
 
