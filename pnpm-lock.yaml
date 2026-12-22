@@ -8,9 +8,6 @@ importers:
 
   .:
     dependencies:
-      '@opennextjs/cloudflare':
-        specifier: ^1.21.2
-        version: 1.21.2(next@16.5.2(@babel/core@7.29.20)(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(wrangler@4.176.2(@types/node@20.19.43))
       iconsax-react:
         specifier: ^0.0.8
         version: 0.0.8(react@19.3.1)
@@ -27,6 +24,9 @@ importers:
         specifier: 19.3.1
         version: 19.3.1(react@19.3.1)
     devDependencies:
+      '@opennextjs/cloudflare':
+        specifier: ^1.21.0
+        version: 1.21.2(next@16.5.2(@babel/core@7.29.20)(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(wrangler@4.176.2(@types/node@20.19.43))
       '@tailwindcss/turbopack':
         specifier: 4.3.3
         version: 4.3.3
