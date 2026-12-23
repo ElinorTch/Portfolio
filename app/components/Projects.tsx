@@ -176,7 +176,7 @@ const cards: Project[] = [
   {
     letter: "E",
     color: "orange",
-    title: "IoniExpert",
+    title: "IonExpert",
     company: "France Paratonnerres",
     type: "Application web & desktop, analyse de risques foudre",
     team: "Projet en autonomie, contact direct utilisateurs finaux",
@@ -196,7 +196,7 @@ const cards: Project[] = [
   {
     letter: "F",
     color: "accent",
-    title: "Coworkz",
+    title: "Coworkrz",
     company: "MBOA Digital",
     type: "Plateforme SaaS, infrastructure cloud serverless",
     team: "Équipe de 4 développeurs, cérémonies Agile",
@@ -211,6 +211,26 @@ const cards: Project[] = [
     images: [],
     github: null,
     demo: null,
+  },
+  {
+    letter: "G",
+    color: "yellow",
+    title: "Madj Game",
+    company: "Projet scolaire",
+    type: "Jeu de plateau · Algorithmique",
+    team: "Projet en binôme",
+    context:
+      "Jeu de plateau à deux joueurs sur une grille de taille personnalisable. L'enjeu principal était l'implémentation algorithmique du moteur de jeu.",
+    features: [
+      "Gameplay tour par tour sur grille de taille variable",
+      "Logique de déplacement et de victoire entièrement algorithmique",
+    ],
+    tags: ["JavaScript", "HTML", "CSS"],
+    images: [
+      { src: "/projects/madj-home.png", caption: "" },
+    ],
+    github: null,
+    demo: "https://madj.elinortchamo.dev/",
   },
 ];
 
@@ -231,7 +251,6 @@ export default function Projects() {
       <div className="flex flex-col">
         {featured.map(({ letter, color, title, company, type, team, context, featuresLabel, features, tags, images, imageLayout, github, demo }, idx) => {
           const c = colorMap[color];
-          const hasLinks = github !== null || demo !== null;
           const isLast = idx === featured.length - 1;
 
           return (
@@ -248,8 +267,30 @@ export default function Projects() {
                   {letter}
                 </span>
                 <div>
-                  <h3 className="m-0 text-[1.75rem] font-semibold leading-tight tracking-[-0.02em]">
+                  <h3 className="m-0 flex items-center gap-2 text-[1.75rem] font-semibold leading-tight tracking-[-0.02em]">
                     {title}
+                    {demo && (
+                      <a href={demo} target="_blank" rel="noopener noreferrer"
+                        className={`inline-flex items-center no-underline transition-opacity hover:opacity-60 ${c.link}`}
+                        aria-label={`Voir ${title}`}>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                          <polyline points="15 3 21 3 21 9" />
+                          <line x1="10" y1="14" x2="21" y2="3" />
+                        </svg>
+                      </a>
+                    )}
+                    {github && (
+                      <a href={github} target="_blank" rel="noopener noreferrer"
+                        className={`inline-flex items-center no-underline transition-opacity hover:opacity-60 ${c.link}`}
+                        aria-label={`GitHub ${title}`}>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                          <polyline points="15 3 21 3 21 9" />
+                          <line x1="10" y1="14" x2="21" y2="3" />
+                        </svg>
+                      </a>
+                    )}
                   </h3>
                   <p className={`m-0 mt-1 font-mono text-sm ${c.meta}`}>{company}</p>
                 </div>
@@ -300,22 +341,6 @@ export default function Projects() {
                         <span key={tag} className={`rounded-md px-2.5 py-1 font-mono text-xs ${c.tag}`}>{tag}</span>
                       ))}
                     </div>
-                    {hasLinks && (
-                      <div className="flex gap-5">
-                        {github && (
-                          <a href={github} target="_blank" rel="noopener noreferrer"
-                            className={`inline-flex items-center gap-1.5 font-mono text-xs no-underline transition-opacity ${c.link}`}>
-                            GitHub ↗
-                          </a>
-                        )}
-                        {demo && (
-                          <a href={demo} target="_blank" rel="noopener noreferrer"
-                            className={`inline-flex items-center gap-1.5 font-mono text-xs no-underline transition-opacity ${c.link}`}>
-                            Démo live ↗
-                          </a>
-                        )}
-                      </div>
-                    )}
                   </div>
 
                   {/* Right: photos */}
@@ -420,22 +445,6 @@ export default function Projects() {
                     ))}
                   </div>
 
-                  {hasLinks && (
-                    <div className="flex gap-5">
-                      {github && (
-                        <a href={github} target="_blank" rel="noopener noreferrer"
-                          className={`inline-flex items-center gap-1.5 font-mono text-xs no-underline transition-opacity ${c.link}`}>
-                          GitHub ↗
-                        </a>
-                      )}
-                      {demo && (
-                        <a href={demo} target="_blank" rel="noopener noreferrer"
-                          className={`inline-flex items-center gap-1.5 font-mono text-xs no-underline transition-opacity ${c.link}`}>
-                          Démo live ↗
-                        </a>
-                      )}
-                    </div>
-                  )}
                 </div>
               )}
             </article>
@@ -447,28 +456,64 @@ export default function Projects() {
       <div className="mt-16">
         <p className="text-muted mb-6 font-mono text-xs uppercase tracking-widest">{"// autres projets"}</p>
         <div className="flex flex-wrap gap-5">
-          {cards.map(({ letter, color, title, company, type, context, tags }) => {
+          {cards.map(({ letter, color, title, company, type, context, tags, images, github, demo }) => {
             const c = colorMap[color];
             return (
               <article
                 key={title}
-                className={`bg-surface/40 flex min-w-0 flex-[1_1_18rem] flex-col gap-4 rounded-[1.25rem] border p-6 ${c.border}`}
+                className={`bg-surface/40 flex w-72 flex-none flex-col overflow-hidden rounded-[1.25rem] border ${c.border}`}
               >
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <h3 className="m-0 text-base font-semibold leading-snug">{title}</h3>
-                    <p className={`m-0 mt-0.5 font-mono text-xs ${c.meta}`}>{company}</p>
+                {images[0] && (
+                  <div className="relative h-48 overflow-hidden">
+                    <Image
+                      src={images[0].src}
+                      alt={images[0].caption ?? `${title} — aperçu`}
+                      fill
+                      className="object-cover object-center"
+                    />
                   </div>
-                  <span className={`select-none font-mono text-3xl font-bold leading-none opacity-20 ${c.letter}`} aria-hidden="true">
-                    {letter}
-                  </span>
-                </div>
-                <p className="text-muted m-0 font-mono text-xs">{type}</p>
-                <p className="text-secondary m-0 text-sm leading-relaxed">{context}</p>
-                <div className="mt-auto flex flex-wrap gap-1.5 pt-1">
-                  {tags.map((tag) => (
-                    <span key={tag} className={`rounded-md px-2 py-0.5 font-mono text-xs ${c.tag}`}>{tag}</span>
-                  ))}
+                )}
+                <div className="flex flex-1 flex-col gap-4 p-6">
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <h3 className="m-0 flex items-center gap-1.5 text-base font-semibold leading-snug">
+                        {title}
+                        {demo && (
+                          <a href={demo} target="_blank" rel="noopener noreferrer"
+                            className={`inline-flex items-center no-underline transition-opacity hover:opacity-60 ${c.link}`}
+                            aria-label={`Voir ${title}`}>
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                              <polyline points="15 3 21 3 21 9" />
+                              <line x1="10" y1="14" x2="21" y2="3" />
+                            </svg>
+                          </a>
+                        )}
+                        {github && (
+                          <a href={github} target="_blank" rel="noopener noreferrer"
+                            className={`inline-flex items-center no-underline transition-opacity hover:opacity-60 ${c.link}`}
+                            aria-label={`GitHub ${title}`}>
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                              <polyline points="15 3 21 3 21 9" />
+                              <line x1="10" y1="14" x2="21" y2="3" />
+                            </svg>
+                          </a>
+                        )}
+                      </h3>
+                      <p className={`m-0 mt-0.5 font-mono text-xs ${c.meta}`}>{company}</p>
+                    </div>
+                    <span className={`select-none font-mono text-3xl font-bold leading-none opacity-20 ${c.letter}`} aria-hidden="true">
+                      {letter}
+                    </span>
+                  </div>
+                  <p className="text-muted m-0 font-mono text-xs">{type}</p>
+                  <p className="text-secondary m-0 text-sm leading-relaxed">{context}</p>
+                  <div className="mt-auto flex flex-wrap gap-1.5 pt-1">
+                    {tags.map((tag) => (
+                      <span key={tag} className={`rounded-md px-2 py-0.5 font-mono text-xs ${c.tag}`}>{tag}</span>
+                    ))}
+                  </div>
                 </div>
               </article>
             );

@@ -15,7 +15,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Elinor Tchamo — Portfolio",
+  title: "Elinor Tchamo - Ingénieur en génie logiciel",
   description: "Ingénieur en génie logiciel · full stack",
 };
 
